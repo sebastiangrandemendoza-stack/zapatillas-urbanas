@@ -1,0 +1,776 @@
+
+/* ==============================
+   CONFIGURACION GENERAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   MENU PRINCIPAL
+============================== */
+
+.encabezado {
+    width: 100%;
+    height: 75px;
+    padding: 0 8%;
+    background: #1d1d1d;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #f07835;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+nav a {
+    color: #eee;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f07835;
+}
+
+
+/* ==============================
+   PORTADA PRINCIPAL
+============================== */
+
+.hero {
+    height: 570px;
+    position: relative;
+    overflow: hidden;
+    background: #191919;
+}
+
+.carrusel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.imagenes {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    animation: deslizar 18s infinite;
+}
+
+.imagenes img {
+    width: 33.3333%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* OSCURECER IMAGEN */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.88) 0%,
+        rgba(0,0,0,0.58) 45%,
+        rgba(0,0,0,0.08) 100%
+    );
+
+    z-index: 1;
+}
+
+
+/* TEXTO DE PORTADA */
+
+.hero-contenido {
+    position: absolute;
+    z-index: 2;
+
+    top: 50%;
+    left: 10%;
+
+    transform: translateY(-50%);
+    max-width: 550px;
+    color: white;
+}
+
+.etiqueta {
+    color: #ff985b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero-contenido h1 {
+    font-size: 55px;
+    line-height: 1.12;
+    margin: 22px 0;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero-contenido p {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 30px;
+}
+
+
+/* BOTON PRINCIPAL */
+
+.boton-principal {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+
+    background: #f07835;
+    color: white;
+
+    padding: 15px 23px;
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.boton-principal span {
+    font-size: 20px;
+}
+
+.boton-principal:hover {
+    background: white;
+    color: #222;
+    transform: translateY(-3px);
+}
+
+.hero-numero {
+    position: absolute;
+    right: 8%;
+    bottom: 35px;
+    z-index: 2;
+
+    color: white;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+
+/* ANIMACION DEL CARRUSEL */
+
+@keyframes deslizar {
+
+    0%, 28% {
+        transform: translateX(0);
+    }
+
+    33%, 61% {
+        transform: translateX(-33.3333%);
+    }
+
+    66%, 94% {
+        transform: translateX(-66.6667%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* ==============================
+   BENEFICIOS
+============================== */
+
+.beneficios {
+    background: white;
+    padding: 25px 10%;
+
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.beneficios div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.beneficios span {
+    color: #f07835;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.beneficios p {
+    color: #444;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   PRODUCTOS
+============================== */
+
+.productos {
+    padding: 100px 8%;
+    background: #f5f5f5;
+}
+
+.titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 45px;
+}
+
+.mini-titulo {
+    color: #f07835;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.titulo-seccion h2 {
+    font-size: 36px;
+    margin: 14px 0;
+    letter-spacing: -1px;
+}
+
+.titulo-seccion p {
+    color: #777;
+    font-size: 15px;
+}
+
+.numero-seccion {
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding-bottom: 5px;
+}
+
+
+/* CONTENEDOR */
+
+.contenedor-productos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+
+/* TARJETAS */
+
+.producto {
+    background: white;
+    padding: 12px;
+    transition: 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.09);
+}
+
+.producto-imagen {
+    width: 100%;
+    height: 235px;
+    background: #f2f2f2;
+    position: relative;
+    overflow: hidden;
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: 0.5s;
+}
+
+.producto:hover .producto-imagen img {
+    transform: scale(1.07);
+}
+
+.etiqueta-producto {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+
+    background: #f07835;
+    color: white;
+
+    padding: 7px 10px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.producto-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 5px 15px;
+}
+
+.producto-info h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.producto-info p {
+    color: #999;
+    font-size: 12px;
+}
+
+.precio {
+    color: #f07835;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* BOTON DE PRODUCTO */
+
+.boton-producto {
+    display: block;
+    text-align: center;
+
+    background: #222;
+    color: white;
+
+    padding: 13px;
+    font-size: 12px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.boton-producto:hover {
+    background: #f07835;
+}
+
+
+/* ==============================
+   NOSOTROS
+============================== */
+
+.nosotros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    min-height: 550px;
+}
+
+.nosotros-imagen {
+    position: relative;
+    min-height: 550px;
+    overflow: hidden;
+    background: #222;
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+}
+
+.imagen-etiqueta {
+    position: absolute;
+    bottom: 35px;
+    left: 35px;
+
+    background: #f07835;
+    color: white;
+    padding: 20px 28px;
+}
+
+.imagen-etiqueta span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.imagen-etiqueta strong {
+    font-size: 23px;
+}
+
+.nosotros-contenido {
+    padding: 75px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nosotros-contenido h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 18px 0;
+}
+
+.nosotros-contenido > p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.nosotros-detalle {
+    border-top: 1px solid #eee;
+}
+
+.nosotros-detalle > div {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.nosotros-detalle span {
+    color: #f07835;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.nosotros-detalle h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.nosotros-detalle p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.boton-nosotros {
+    display: inline-block;
+    color: #f07835;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.boton-nosotros:hover {
+    color: #222;
+}
+
+
+/* ==============================
+   CONTACTO
+============================== */
+
+.contacto {
+    background: #f07835;
+    color: white;
+    padding: 75px 10%;
+}
+
+.contacto-titulo {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.contacto .mini-titulo {
+    color: #fff0e5;
+}
+
+.contacto-titulo h2 {
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.contacto-titulo p {
+    color: #fff0e5;
+    font-size: 14px;
+}
+
+.contacto-datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.contacto-datos div {
+    border-top: 1px solid rgba(255,255,255,0.5);
+    padding-top: 20px;
+}
+
+.contacto-datos span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.contacto-datos p {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   PIE DE PAGINA
+============================== */
+
+.footer {
+    background: #1d1d1d;
+    color: white;
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer > p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.copyright {
+    display: block;
+    border-top: 1px solid #383838;
+    padding-top: 20px;
+    color: #888;
+    font-size: 11px;
+}
+
+
+/* ==============================
+   TABLETS
+============================== */
+
+@media (max-width: 1000px) {
+
+    .contenedor-productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .beneficios {
+        gap: 35px;
+    }
+
+    .nosotros-contenido {
+        padding: 50px 8%;
+    }
+
+    .producto-imagen {
+        height: 250px;
+    }
+
+}
+
+
+/* ==============================
+   CELULARES
+============================== */
+
+@media (max-width: 768px) {
+
+    .encabezado {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        height: 480px;
+    }
+
+    .hero-contenido {
+        left: 7%;
+        right: 7%;
+    }
+
+    .hero-contenido h1 {
+        font-size: 39px;
+    }
+
+    .hero-contenido p {
+        font-size: 14px;
+    }
+
+    .beneficios {
+        padding: 25px 5%;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .beneficios p {
+        font-size: 12px;
+    }
+
+    .productos {
+        padding: 70px 5%;
+    }
+
+    .titulo-seccion {
+        display: block;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 29px;
+    }
+
+    .numero-seccion {
+        display: block;
+        margin-top: 20px;
+    }
+
+    .contenedor-productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .producto-imagen {
+        height: 190px;
+    }
+
+    .producto-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nosotros {
+        grid-template-columns: 1fr;
+    }
+
+    .nosotros-imagen {
+        min-height: 350px;
+    }
+
+    .nosotros-contenido {
+        padding: 60px 8%;
+    }
+
+    .nosotros-contenido h2 {
+        font-size: 30px;
+    }
+
+    .contacto-datos {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+/* ==============================
+   CELULARES PEQUEÑOS
+============================== */
+
+@media (max-width: 480px) {
+
+    .hero {
+        height: 420px;
+    }
+
+    .hero-contenido h1 {
+        font-size: 33px;
+    }
+
+    .etiqueta {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .beneficios {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 12%;
+    }
+
+    .contenedor-productos {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-imagen {
+        height: 260px;
+    }
+
+    .producto-info {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .contacto-titulo h2 {
+        font-size: 32px;
+    }
+
+}
